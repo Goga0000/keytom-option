@@ -1,0 +1,4785 @@
+{
+  "metadata": {
+    "name": "Keytom final SOW geos",
+    "source_file": "SoW - SOW Geos .csv",
+    "source_rows": 263,
+    "purpose": "Country-of-registration pre-screen for B2B onboarding, used together with industry pre-screen.",
+    "notes": [
+      "Country registration is checked independently from industry. Both checks must pass for direct registration.",
+      "Prohibited blocks the relevant provider rail. Low/Medium/High are risk classifications, not availability blocks by themselves unless internal compliance decides otherwise.",
+      "Selected entities should trigger manual review and sanctions/entity screening."
+    ]
+  },
+  "providers": {
+    "Gurupay": {
+      "currency": "EUR",
+      "role": "EUR provider"
+    },
+    "OPENPAYD": {
+      "currency": "EUR",
+      "role": "alternative EUR provider"
+    },
+    "INFINITUSPAY": {
+      "currency": "USD",
+      "role": "USD provider"
+    }
+  },
+  "status_legend": {
+    "Low": "Low geo risk. Does not block pre-screen by itself.",
+    "Medium": "Medium geo risk. Does not block availability by itself, but may require standard/enhanced KYB checks depending on internal policy.",
+    "High": "High geo risk. Does not block availability by itself if not Prohibited, but should trigger enhanced KYB/compliance review.",
+    "Selected entities": "Only selected entities are restricted/sanction-sensitive for this provider. Treat as manual review/enhanced screening, not automatic full-country prohibition unless compliance decides otherwise.",
+    "Prohibited": "Provider does not support this country for the relevant account rail.",
+    "null": "No explicit status provided in the source CSV."
+  },
+  "routing_logic": {
+    "eur_provider_logic": "EUR is available if at least one EUR provider is not Prohibited: Gurupay != Prohibited OR OPENPAYD != Prohibited.",
+    "usd_provider_logic": "USD is available if INFINITUSPAY != Prohibited.",
+    "multi_country_logic": "If several countries are relevant (registration, operating country, UBO/director residence), use the most restrictive result across all relevant countries.",
+    "combined_with_industry_logic": "Run country and industry checks separately. Final onboarding pre-screen is the intersection of available currencies from both checks.",
+    "routing_statuses": {
+      "geo_approved_precheck": "EUR and USD are available from geo perspective.",
+      "geo_eur_only": "Only EUR is available from geo perspective.",
+      "geo_usd_only": "Only USD is available from geo perspective.",
+      "geo_unsupported": "Neither EUR nor USD is available from geo perspective."
+    },
+    "review_requirement_logic": {
+      "rejected_by_geo": "All providers are Prohibited for this country.",
+      "manual_review_selected_entities": "At least one provider marks this country as Selected entities.",
+      "enhanced_review": "At least one provider marks this country as High risk and not all providers are Prohibited.",
+      "standard_or_enhanced_review": "At least one provider marks this country as Medium risk and no High/Selected entities trigger exists.",
+      "standard_review": "Only Low or no explicit status is present."
+    }
+  },
+  "summary": {
+    "total_countries": 263,
+    "routing_counts": {
+      "geo_approved_precheck": 234,
+      "geo_unsupported": 8,
+      "geo_usd_only": 7,
+      "geo_eur_only": 14
+    },
+    "review_counts": {
+      "standard_review": 28,
+      "rejected_by_geo": 8,
+      "enhanced_review": 140,
+      "standard_or_enhanced_review": 83,
+      "manual_review_selected_entities": 4
+    },
+    "provider_status_counts": {
+      "Gurupay": {
+        "None": 8,
+        "Prohibited": 100,
+        "High": 65,
+        "Medium": 69,
+        "Low": 21
+      },
+      "OPENPAYD": {
+        "None": 7,
+        "Prohibited": 19,
+        "High": 119,
+        "Medium": 99,
+        "Low": 19
+      },
+      "INFINITUSPAY": {
+        "None": 7,
+        "Prohibited": 22,
+        "High": 121,
+        "Medium": 84,
+        "Low": 25,
+        "Selected entities": 4
+      }
+    }
+  },
+  "countries": [
+    {
+      "id": "abkhazia",
+      "country": "Abkhazia",
+      "Gurupay": null,
+      "OPENPAYD": null,
+      "INFINITUSPAY": null,
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_review",
+        "max_non_prohibited_geo_risk": null
+      }
+    },
+    {
+      "id": "afghanistan",
+      "country": "Afghanistan",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Prohibited",
+      "INFINITUSPAY": "Prohibited",
+      "computed": {
+        "eur_available": false,
+        "usd_available": false,
+        "available_currencies": [],
+        "routing_status": "geo_unsupported",
+        "review_requirement": "rejected_by_geo",
+        "max_non_prohibited_geo_risk": null
+      }
+    },
+    {
+      "id": "albania",
+      "country": "Albania",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "algeria",
+      "country": "Algeria",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "american_samoa",
+      "country": "American Samoa",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "andorra",
+      "country": "Andorra",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "angola",
+      "country": "Angola",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "anguilla",
+      "country": "Anguilla",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "antarctica",
+      "country": "Antarctica",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "antigua_and_barbuda",
+      "country": "Antigua and Barbuda",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "argentina",
+      "country": "Argentina",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "armenia",
+      "country": "Armenia",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Prohibited",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": false,
+        "usd_available": true,
+        "available_currencies": [
+          "USD"
+        ],
+        "routing_status": "geo_usd_only",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "aruba",
+      "country": "Aruba",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "australia",
+      "country": "Australia",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Low",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "austria",
+      "country": "Austria",
+      "Gurupay": "Low",
+      "OPENPAYD": "Low",
+      "INFINITUSPAY": "Low",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_review",
+        "max_non_prohibited_geo_risk": "Low"
+      }
+    },
+    {
+      "id": "azerbaijan",
+      "country": "Azerbaijan",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Prohibited",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": false,
+        "usd_available": true,
+        "available_currencies": [
+          "USD"
+        ],
+        "routing_status": "geo_usd_only",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "bahamas",
+      "country": "Bahamas",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "bahrain",
+      "country": "Bahrain",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "bangladesh",
+      "country": "Bangladesh",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "barbados",
+      "country": "Barbados",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "belarus",
+      "country": "Belarus",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Prohibited",
+      "INFINITUSPAY": "Prohibited",
+      "computed": {
+        "eur_available": false,
+        "usd_available": false,
+        "available_currencies": [],
+        "routing_status": "geo_unsupported",
+        "review_requirement": "rejected_by_geo",
+        "max_non_prohibited_geo_risk": null
+      }
+    },
+    {
+      "id": "belgium",
+      "country": "Belgium",
+      "Gurupay": "Low",
+      "OPENPAYD": "Low",
+      "INFINITUSPAY": "Low",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_review",
+        "max_non_prohibited_geo_risk": "Low"
+      }
+    },
+    {
+      "id": "belize",
+      "country": "Belize",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "benin",
+      "country": "Benin",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "bermuda",
+      "country": "Bermuda",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "bhutan",
+      "country": "Bhutan",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "bolivia_plurinational_state_of",
+      "country": "Bolivia, Plurinational State of",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "botswana",
+      "country": "Botswana",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "bouvet_island",
+      "country": "Bouvet Island",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "bonaire_sint_eustatius_and_saba",
+      "country": "Bonaire, Sint Eustatius and Saba",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "bosnia_and_herzegovina",
+      "country": "Bosnia and Herzegovina",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "brazil",
+      "country": "Brazil",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "british_indian_ocean_territory",
+      "country": "British Indian Ocean Territory",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "brunei_darussalam",
+      "country": "Brunei Darussalam",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "bulgaria",
+      "country": "Bulgaria",
+      "Gurupay": "High",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "burkina_faso",
+      "country": "Burkina Faso",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "burundi",
+      "country": "Burundi",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "cabo_verde",
+      "country": "Cabo Verde",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "cambodia",
+      "country": "Cambodia",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "cameroon",
+      "country": "Cameroon",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "canada",
+      "country": "Canada",
+      "Gurupay": "Low",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Low",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "cayman_islands",
+      "country": "Cayman Islands",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "central_african_republic",
+      "country": "Central African Republic",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "Prohibited",
+      "computed": {
+        "eur_available": true,
+        "usd_available": false,
+        "available_currencies": [
+          "EUR"
+        ],
+        "routing_status": "geo_eur_only",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "chad",
+      "country": "Chad",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "chile",
+      "country": "Chile",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "china",
+      "country": "China",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Selected entities",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "manual_review_selected_entities",
+        "max_non_prohibited_geo_risk": "Selected entities"
+      }
+    },
+    {
+      "id": "christmas_island",
+      "country": "Christmas Island",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "cocos_keeling_islands",
+      "country": "Cocos (Keeling) Islands",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "colombia",
+      "country": "Colombia",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "comoros",
+      "country": "Comoros",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "congo",
+      "country": "Congo",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "congo_the_democratic_republic_of_the",
+      "country": "Congo, The Democratic Republic of the",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Prohibited",
+      "INFINITUSPAY": "Prohibited",
+      "computed": {
+        "eur_available": false,
+        "usd_available": false,
+        "available_currencies": [],
+        "routing_status": "geo_unsupported",
+        "review_requirement": "rejected_by_geo",
+        "max_non_prohibited_geo_risk": null
+      }
+    },
+    {
+      "id": "cook_islands",
+      "country": "Cook Islands",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "costa_rica",
+      "country": "Costa Rica",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "croatia",
+      "country": "Croatia",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "cuba",
+      "country": "Cuba",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "Prohibited",
+      "computed": {
+        "eur_available": true,
+        "usd_available": false,
+        "available_currencies": [
+          "EUR"
+        ],
+        "routing_status": "geo_eur_only",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "cura_ao",
+      "country": "Curaçao",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "cyprus",
+      "country": "Cyprus",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "czechia",
+      "country": "Czechia",
+      "Gurupay": "Low",
+      "OPENPAYD": "Low",
+      "INFINITUSPAY": "Low",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_review",
+        "max_non_prohibited_geo_risk": "Low"
+      }
+    },
+    {
+      "id": "c_te_d_ivoire",
+      "country": "Côte d'Ivoire",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "denmark",
+      "country": "Denmark",
+      "Gurupay": "Low",
+      "OPENPAYD": "Low",
+      "INFINITUSPAY": "Low",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_review",
+        "max_non_prohibited_geo_risk": "Low"
+      }
+    },
+    {
+      "id": "dhekelia",
+      "country": "Dhekelia",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "djibouti",
+      "country": "Djibouti",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "dominica",
+      "country": "Dominica",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "dominican_republic",
+      "country": "Dominican Republic",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "east_timor",
+      "country": "East Timor",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "ecuador",
+      "country": "Ecuador",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "egypt",
+      "country": "Egypt",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "el_salvador",
+      "country": "El Salvador",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "equatorial_guinea",
+      "country": "Equatorial Guinea",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "eritrea",
+      "country": "Eritrea",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "estonia",
+      "country": "Estonia",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "eswatini",
+      "country": "Eswatini",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "ethiopia",
+      "country": "Ethiopia",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Selected entities",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "manual_review_selected_entities",
+        "max_non_prohibited_geo_risk": "Selected entities"
+      }
+    },
+    {
+      "id": "falkland_islands_malvinas",
+      "country": "Falkland Islands (Malvinas)",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "faroe_islands",
+      "country": "Faroe Islands",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "fiji",
+      "country": "Fiji",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "finland",
+      "country": "Finland",
+      "Gurupay": "Low",
+      "OPENPAYD": "Low",
+      "INFINITUSPAY": "Low",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_review",
+        "max_non_prohibited_geo_risk": "Low"
+      }
+    },
+    {
+      "id": "france",
+      "country": "France",
+      "Gurupay": "Low",
+      "OPENPAYD": "Low",
+      "INFINITUSPAY": "Low",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_review",
+        "max_non_prohibited_geo_risk": "Low"
+      }
+    },
+    {
+      "id": "french_guiana",
+      "country": "French Guiana",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "french_polynesia",
+      "country": "French Polynesia",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "french_southern_territories",
+      "country": "French Southern Territories",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "gabon",
+      "country": "Gabon",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "gambia",
+      "country": "Gambia",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "georgia",
+      "country": "Georgia",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "germany",
+      "country": "Germany",
+      "Gurupay": "Low",
+      "OPENPAYD": "Low",
+      "INFINITUSPAY": "Low",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_review",
+        "max_non_prohibited_geo_risk": "Low"
+      }
+    },
+    {
+      "id": "ghana",
+      "country": "Ghana",
+      "Gurupay": "Medium",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "gibraltar",
+      "country": "Gibraltar",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "greece",
+      "country": "Greece",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "greenland",
+      "country": "Greenland",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "grenada",
+      "country": "Grenada",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "guadeloupe",
+      "country": "Guadeloupe",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "guam",
+      "country": "Guam",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "guatemala",
+      "country": "Guatemala",
+      "Gurupay": "Medium",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "guernsey",
+      "country": "Guernsey",
+      "Gurupay": "High",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "guinea",
+      "country": "Guinea",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "guinea_bissau",
+      "country": "Guinea-Bissau",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "guyana",
+      "country": "Guyana",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "haiti",
+      "country": "Haiti",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "heard_island_and_mcdonald_islands",
+      "country": "Heard Island and McDonald Islands",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "holy_see_vatican_city_state",
+      "country": "Holy See (Vatican City State)",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "honduras",
+      "country": "Honduras",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "hong_kong",
+      "country": "Hong Kong",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Selected entities",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "manual_review_selected_entities",
+        "max_non_prohibited_geo_risk": "Selected entities"
+      }
+    },
+    {
+      "id": "hungary",
+      "country": "Hungary",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "iceland",
+      "country": "Iceland",
+      "Gurupay": "Low",
+      "OPENPAYD": "Low",
+      "INFINITUSPAY": "Low",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_review",
+        "max_non_prohibited_geo_risk": "Low"
+      }
+    },
+    {
+      "id": "india",
+      "country": "India",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "indonesia",
+      "country": "Indonesia",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "iran_islamic_republic_of",
+      "country": "Iran, Islamic Republic of",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Prohibited",
+      "INFINITUSPAY": "Prohibited",
+      "computed": {
+        "eur_available": false,
+        "usd_available": false,
+        "available_currencies": [],
+        "routing_status": "geo_unsupported",
+        "review_requirement": "rejected_by_geo",
+        "max_non_prohibited_geo_risk": null
+      }
+    },
+    {
+      "id": "iraq",
+      "country": "Iraq",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Prohibited",
+      "INFINITUSPAY": "Prohibited",
+      "computed": {
+        "eur_available": false,
+        "usd_available": false,
+        "available_currencies": [],
+        "routing_status": "geo_unsupported",
+        "review_requirement": "rejected_by_geo",
+        "max_non_prohibited_geo_risk": null
+      }
+    },
+    {
+      "id": "ireland",
+      "country": "Ireland",
+      "Gurupay": "Low",
+      "OPENPAYD": "Low",
+      "INFINITUSPAY": "Low",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_review",
+        "max_non_prohibited_geo_risk": "Low"
+      }
+    },
+    {
+      "id": "isle_of_man",
+      "country": "Isle of Man",
+      "Gurupay": "High",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "israel",
+      "country": "Israel",
+      "Gurupay": "Low",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Low",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "italy",
+      "country": "Italy",
+      "Gurupay": "Low",
+      "OPENPAYD": "Low",
+      "INFINITUSPAY": "Low",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_review",
+        "max_non_prohibited_geo_risk": "Low"
+      }
+    },
+    {
+      "id": "jamaica",
+      "country": "Jamaica",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "japan",
+      "country": "Japan",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Prohibited",
+      "INFINITUSPAY": "Low",
+      "computed": {
+        "eur_available": false,
+        "usd_available": true,
+        "available_currencies": [
+          "USD"
+        ],
+        "routing_status": "geo_usd_only",
+        "review_requirement": "standard_review",
+        "max_non_prohibited_geo_risk": "Low"
+      }
+    },
+    {
+      "id": "jersey",
+      "country": "Jersey",
+      "Gurupay": "High",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "jordan",
+      "country": "Jordan",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "kazakhstan",
+      "country": "Kazakhstan",
+      "Gurupay": "High",
+      "OPENPAYD": "Prohibited",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "kenya",
+      "country": "Kenya",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "kiribati",
+      "country": "Kiribati",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "korea_democratic_people_s_republic_of",
+      "country": "Korea, Democratic People's Republic of",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Prohibited",
+      "INFINITUSPAY": "Prohibited",
+      "computed": {
+        "eur_available": false,
+        "usd_available": false,
+        "available_currencies": [],
+        "routing_status": "geo_unsupported",
+        "review_requirement": "rejected_by_geo",
+        "max_non_prohibited_geo_risk": null
+      }
+    },
+    {
+      "id": "korea_republic_of",
+      "country": "Korea, Republic of",
+      "Gurupay": "Medium",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "kosovo",
+      "country": "Kosovo",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "Prohibited",
+      "computed": {
+        "eur_available": true,
+        "usd_available": false,
+        "available_currencies": [
+          "EUR"
+        ],
+        "routing_status": "geo_eur_only",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "kuwait",
+      "country": "Kuwait",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "kyrgyzstan",
+      "country": "Kyrgyzstan",
+      "Gurupay": "High",
+      "OPENPAYD": "Prohibited",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "lao_people_s_democratic_republic",
+      "country": "Lao People's Democratic Republic",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "latvia",
+      "country": "Latvia",
+      "Gurupay": "High",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "lebanon",
+      "country": "Lebanon",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "lesotho",
+      "country": "Lesotho",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "liberia",
+      "country": "Liberia",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "libya",
+      "country": "Libya",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "Prohibited",
+      "computed": {
+        "eur_available": true,
+        "usd_available": false,
+        "available_currencies": [
+          "EUR"
+        ],
+        "routing_status": "geo_eur_only",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "liechtenstein",
+      "country": "Liechtenstein",
+      "Gurupay": "High",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "lithuania",
+      "country": "Lithuania",
+      "Gurupay": "High",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "luxembourg",
+      "country": "Luxembourg",
+      "Gurupay": "Low",
+      "OPENPAYD": "Low",
+      "INFINITUSPAY": "Low",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_review",
+        "max_non_prohibited_geo_risk": "Low"
+      }
+    },
+    {
+      "id": "macao",
+      "country": "Macao",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "madagascar",
+      "country": "Madagascar",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "malawi",
+      "country": "Malawi",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "malaysia",
+      "country": "Malaysia",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "maldives",
+      "country": "Maldives",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "mali",
+      "country": "Mali",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "Prohibited",
+      "computed": {
+        "eur_available": true,
+        "usd_available": false,
+        "available_currencies": [
+          "EUR"
+        ],
+        "routing_status": "geo_eur_only",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "malta",
+      "country": "Malta",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "marshall_islands",
+      "country": "Marshall Islands",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "martinique",
+      "country": "Martinique",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "mauritania",
+      "country": "Mauritania",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "mauritius",
+      "country": "Mauritius",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "mayotte",
+      "country": "Mayotte",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "mexico",
+      "country": "Mexico",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "micronesia_federated_states_of",
+      "country": "Micronesia, Federated States of",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "moldova_republic_of",
+      "country": "Moldova, Republic of",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "monaco",
+      "country": "Monaco",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "mongolia",
+      "country": "Mongolia",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "montenegro",
+      "country": "Montenegro",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "Prohibited",
+      "computed": {
+        "eur_available": true,
+        "usd_available": false,
+        "available_currencies": [
+          "EUR"
+        ],
+        "routing_status": "geo_eur_only",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "montserrat",
+      "country": "Montserrat",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "morocco",
+      "country": "Morocco",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "mozambique",
+      "country": "Mozambique",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "myanmar",
+      "country": "Myanmar",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "Prohibited",
+      "computed": {
+        "eur_available": true,
+        "usd_available": false,
+        "available_currencies": [
+          "EUR"
+        ],
+        "routing_status": "geo_eur_only",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "nagorno_karabakh",
+      "country": "Nagorno-Karabakh",
+      "Gurupay": null,
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "namibia",
+      "country": "Namibia",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "nauru",
+      "country": "Nauru",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "nepal",
+      "country": "Nepal",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "netherlands",
+      "country": "Netherlands",
+      "Gurupay": "Low",
+      "OPENPAYD": "Low",
+      "INFINITUSPAY": "Low",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_review",
+        "max_non_prohibited_geo_risk": "Low"
+      }
+    },
+    {
+      "id": "new_caledonia",
+      "country": "New Caledonia",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "new_zealand",
+      "country": "New Zealand",
+      "Gurupay": "Low",
+      "OPENPAYD": "Low",
+      "INFINITUSPAY": "Low",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_review",
+        "max_non_prohibited_geo_risk": "Low"
+      }
+    },
+    {
+      "id": "nicaragua",
+      "country": "Nicaragua",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "Prohibited",
+      "computed": {
+        "eur_available": true,
+        "usd_available": false,
+        "available_currencies": [
+          "EUR"
+        ],
+        "routing_status": "geo_eur_only",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "niger",
+      "country": "Niger",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "nigeria",
+      "country": "Nigeria",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "niue",
+      "country": "Niue",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "norfolk_island",
+      "country": "Norfolk Island",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "northen_cyprus",
+      "country": "Northen Cyprus",
+      "Gurupay": null,
+      "OPENPAYD": null,
+      "INFINITUSPAY": null,
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_review",
+        "max_non_prohibited_geo_risk": null
+      }
+    },
+    {
+      "id": "north_macedonia",
+      "country": "North Macedonia",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "northern_mariana_islands",
+      "country": "Northern Mariana Islands",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "norway",
+      "country": "Norway",
+      "Gurupay": "Low",
+      "OPENPAYD": "Low",
+      "INFINITUSPAY": "Low",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_review",
+        "max_non_prohibited_geo_risk": "Low"
+      }
+    },
+    {
+      "id": "oman",
+      "country": "Oman",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "pakistan",
+      "country": "Pakistan",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Prohibited",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": false,
+        "usd_available": true,
+        "available_currencies": [
+          "USD"
+        ],
+        "routing_status": "geo_usd_only",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "palau",
+      "country": "Palau",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "palestine_state_of",
+      "country": "Palestine, State of",
+      "Gurupay": "High",
+      "OPENPAYD": "Prohibited",
+      "INFINITUSPAY": "Prohibited",
+      "computed": {
+        "eur_available": true,
+        "usd_available": false,
+        "available_currencies": [
+          "EUR"
+        ],
+        "routing_status": "geo_eur_only",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "panama",
+      "country": "Panama",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "papua_new_guinea",
+      "country": "Papua New Guinea",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "paracel_islands",
+      "country": "Paracel Islands",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "paraguay",
+      "country": "Paraguay",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "peru",
+      "country": "Peru",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "philippines",
+      "country": "Philippines",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "pitcairn",
+      "country": "Pitcairn",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "poland",
+      "country": "Poland",
+      "Gurupay": "High",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "portugal",
+      "country": "Portugal",
+      "Gurupay": "Low",
+      "OPENPAYD": "Low",
+      "INFINITUSPAY": "Low",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_review",
+        "max_non_prohibited_geo_risk": "Low"
+      }
+    },
+    {
+      "id": "puerto_rico",
+      "country": "Puerto Rico",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "qatar",
+      "country": "Qatar",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "romania",
+      "country": "Romania",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "russia",
+      "country": "Russia",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Prohibited",
+      "INFINITUSPAY": "Prohibited",
+      "computed": {
+        "eur_available": false,
+        "usd_available": false,
+        "available_currencies": [],
+        "routing_status": "geo_unsupported",
+        "review_requirement": "rejected_by_geo",
+        "max_non_prohibited_geo_risk": null
+      }
+    },
+    {
+      "id": "rwanda",
+      "country": "Rwanda",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "r_union",
+      "country": "Réunion",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "sahrawi_arab_democratic_republic",
+      "country": "Sahrawi Arab Democratic Republic",
+      "Gurupay": null,
+      "OPENPAYD": null,
+      "INFINITUSPAY": null,
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_review",
+        "max_non_prohibited_geo_risk": null
+      }
+    },
+    {
+      "id": "saint_barth_lemy",
+      "country": "Saint Barthélemy",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "saint_helena_ascension_and_tristan_da_cunha",
+      "country": "Saint Helena, Ascension and Tristan da Cunha",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "saint_kitts_and_nevis",
+      "country": "Saint Kitts and Nevis",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "saint_lucia",
+      "country": "Saint Lucia",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "saint_martin_french_part",
+      "country": "Saint Martin (French part)",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "saint_pierre_and_miquelon",
+      "country": "Saint Pierre and Miquelon",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "saint_vincent_and_the_grenadines",
+      "country": "Saint Vincent and the Grenadines",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "samoa",
+      "country": "Samoa",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "san_marino",
+      "country": "San Marino",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "sao_tome_and_principe",
+      "country": "Sao Tome and Principe",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "saudi_arabia",
+      "country": "Saudi Arabia",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "senegal",
+      "country": "Senegal",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "serbia",
+      "country": "Serbia",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "Prohibited",
+      "computed": {
+        "eur_available": true,
+        "usd_available": false,
+        "available_currencies": [
+          "EUR"
+        ],
+        "routing_status": "geo_eur_only",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "seychelles",
+      "country": "Seychelles",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "sierra_leone",
+      "country": "Sierra Leone",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "singapore",
+      "country": "Singapore",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Low",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "sint_maarten_dutch_part",
+      "country": "Sint Maarten (Dutch part)",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "slovakia",
+      "country": "Slovakia",
+      "Gurupay": "High",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "slovenia",
+      "country": "Slovenia",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "solomon_islands",
+      "country": "Solomon Islands",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "somalia",
+      "country": "Somalia",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "Prohibited",
+      "computed": {
+        "eur_available": true,
+        "usd_available": false,
+        "available_currencies": [
+          "EUR"
+        ],
+        "routing_status": "geo_eur_only",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "somaliland",
+      "country": "Somaliland",
+      "Gurupay": null,
+      "OPENPAYD": null,
+      "INFINITUSPAY": null,
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_review",
+        "max_non_prohibited_geo_risk": null
+      }
+    },
+    {
+      "id": "south_africa",
+      "country": "South Africa",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "south_georgia_and_the_south_sandwich_islands",
+      "country": "South Georgia and the South Sandwich Islands",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "south_ossetia",
+      "country": "South Ossetia",
+      "Gurupay": null,
+      "OPENPAYD": null,
+      "INFINITUSPAY": null,
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_review",
+        "max_non_prohibited_geo_risk": null
+      }
+    },
+    {
+      "id": "south_sudan",
+      "country": "South Sudan",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "Prohibited",
+      "computed": {
+        "eur_available": true,
+        "usd_available": false,
+        "available_currencies": [
+          "EUR"
+        ],
+        "routing_status": "geo_eur_only",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "spain",
+      "country": "Spain",
+      "Gurupay": "Low",
+      "OPENPAYD": "Low",
+      "INFINITUSPAY": "Low",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_review",
+        "max_non_prohibited_geo_risk": "Low"
+      }
+    },
+    {
+      "id": "spratly_islands",
+      "country": "Spratly Islands",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "sri_lanka",
+      "country": "Sri Lanka",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "sudan",
+      "country": "Sudan",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "Prohibited",
+      "computed": {
+        "eur_available": true,
+        "usd_available": false,
+        "available_currencies": [
+          "EUR"
+        ],
+        "routing_status": "geo_eur_only",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "suriname",
+      "country": "Suriname",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "svalbard_and_jan_mayen",
+      "country": "Svalbard and Jan Mayen",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "sweden",
+      "country": "Sweden",
+      "Gurupay": "Low",
+      "OPENPAYD": "Low",
+      "INFINITUSPAY": "Low",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_review",
+        "max_non_prohibited_geo_risk": "Low"
+      }
+    },
+    {
+      "id": "switzerland",
+      "country": "Switzerland",
+      "Gurupay": "Low",
+      "OPENPAYD": "Low",
+      "INFINITUSPAY": "Low",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_review",
+        "max_non_prohibited_geo_risk": "Low"
+      }
+    },
+    {
+      "id": "syrian_arab_republic",
+      "country": "Syrian Arab Republic",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "Prohibited",
+      "computed": {
+        "eur_available": true,
+        "usd_available": false,
+        "available_currencies": [
+          "EUR"
+        ],
+        "routing_status": "geo_eur_only",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "taiwan_province_of_china",
+      "country": "Taiwan, Province of China",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "tajikistan",
+      "country": "Tajikistan",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "tanzania_united_republic_of",
+      "country": "Tanzania, United Republic of",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "thailand",
+      "country": "Thailand",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "timor_leste",
+      "country": "Timor-Leste",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "togo",
+      "country": "Togo",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "tokelau",
+      "country": "Tokelau",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "tonga",
+      "country": "Tonga",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "trinidad_and_tobago",
+      "country": "Trinidad and Tobago",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "tunisia",
+      "country": "Tunisia",
+      "Gurupay": "Medium",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "turkey",
+      "country": "Turkey",
+      "Gurupay": "High",
+      "OPENPAYD": "Prohibited",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "turkmenistan",
+      "country": "Turkmenistan",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "turks_and_caicos_islands",
+      "country": "Turks and Caicos Islands",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "tuvalu",
+      "country": "Tuvalu",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "uganda",
+      "country": "Uganda",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "ukraine",
+      "country": "Ukraine",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Prohibited",
+      "INFINITUSPAY": "Selected entities",
+      "computed": {
+        "eur_available": false,
+        "usd_available": true,
+        "available_currencies": [
+          "USD"
+        ],
+        "routing_status": "geo_usd_only",
+        "review_requirement": "manual_review_selected_entities",
+        "max_non_prohibited_geo_risk": "Selected entities"
+      }
+    },
+    {
+      "id": "united_arab_emirates",
+      "country": "United Arab Emirates",
+      "Gurupay": "High",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "united_kingdom",
+      "country": "United Kingdom",
+      "Gurupay": "Low",
+      "OPENPAYD": "Low",
+      "INFINITUSPAY": "Low",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_review",
+        "max_non_prohibited_geo_risk": "Low"
+      }
+    },
+    {
+      "id": "united_states",
+      "country": "United States",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Prohibited",
+      "INFINITUSPAY": "Low",
+      "computed": {
+        "eur_available": false,
+        "usd_available": true,
+        "available_currencies": [
+          "USD"
+        ],
+        "routing_status": "geo_usd_only",
+        "review_requirement": "standard_review",
+        "max_non_prohibited_geo_risk": "Low"
+      }
+    },
+    {
+      "id": "united_states_minor_outlying_islands",
+      "country": "United States Minor Outlying Islands",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "uruguay",
+      "country": "Uruguay",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "uzbekistan",
+      "country": "Uzbekistan",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "vanuatu",
+      "country": "Vanuatu",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "venezuela_bolivarian_republic_of",
+      "country": "Venezuela, Bolivarian Republic of",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Prohibited",
+      "INFINITUSPAY": "Prohibited",
+      "computed": {
+        "eur_available": false,
+        "usd_available": false,
+        "available_currencies": [],
+        "routing_status": "geo_unsupported",
+        "review_requirement": "rejected_by_geo",
+        "max_non_prohibited_geo_risk": null
+      }
+    },
+    {
+      "id": "viet_nam",
+      "country": "Viet Nam",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "virgin_islands_british",
+      "country": "Virgin Islands, British",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "virgin_islands_u_s",
+      "country": "Virgin Islands, U.S.",
+      "Gurupay": "High",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "wake_island",
+      "country": "Wake Island",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "wallis_and_futuna",
+      "country": "Wallis and Futuna",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "western_sahara",
+      "country": "Western Sahara",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "yemen",
+      "country": "Yemen",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "High",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "zambia",
+      "country": "Zambia",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "zimbabwe",
+      "country": "Zimbabwe",
+      "Gurupay": "Prohibited",
+      "OPENPAYD": "Prohibited",
+      "INFINITUSPAY": "High",
+      "computed": {
+        "eur_available": false,
+        "usd_available": true,
+        "available_currencies": [
+          "USD"
+        ],
+        "routing_status": "geo_usd_only",
+        "review_requirement": "enhanced_review",
+        "max_non_prohibited_geo_risk": "High"
+      }
+    },
+    {
+      "id": "land_islands",
+      "country": "Åland Islands",
+      "Gurupay": "Medium",
+      "OPENPAYD": "Medium",
+      "INFINITUSPAY": "Medium",
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_or_enhanced_review",
+        "max_non_prohibited_geo_risk": "Medium"
+      }
+    },
+    {
+      "id": "fortress_portage_restricted_high_risk_the_board_of_directors_holds_the_right_to_grant_use_case_exceptions_to_the_restricted_jurisdiction_list_as_deemed_necessary",
+      "country": "*Fortress Portage - Restricted/High risk - The Board of Directors holds the right to grant use-case exceptions to the restricted jurisdiction list as deemed necessary",
+      "Gurupay": null,
+      "OPENPAYD": null,
+      "INFINITUSPAY": null,
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_review",
+        "max_non_prohibited_geo_risk": null
+      }
+    },
+    {
+      "id": "freemarket_company_with_any_subsidiaries_ubos_directors_or_operations_resident_in_or_websites_targeting_on_the_jurisdictions_prohibited",
+      "country": "**Freemarket - company with any Subsidiaries, UBOs, Directors or Operations resident in or websites targeting on the jurisdictions PROHIBITED**",
+      "Gurupay": null,
+      "OPENPAYD": null,
+      "INFINITUSPAY": null,
+      "computed": {
+        "eur_available": true,
+        "usd_available": true,
+        "available_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "routing_status": "geo_approved_precheck",
+        "review_requirement": "standard_review",
+        "max_non_prohibited_geo_risk": null
+      }
+    }
+  ]
+}
