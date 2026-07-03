@@ -1,2381 +1,2580 @@
 {
   "metadata": {
-    "name": "Keytom personal geos",
-    "purpose": "Country-of-residence pre-screen for personal client onboarding.",
-    "provider": {
-      "name": "Gurupay",
-      "currency": "EUR",
-      "role": "personal_eur_provider"
+    "name": "Keytom Personal Geo Compliance Matrix",
+    "source_file": "SoW - SOW Geos  (1) personal.csv",
+    "scope": "B2C / personal onboarding",
+    "check_type": "residency_only",
+    "generated_from": "SoW personal geos CSV provided by compliance",
+    "total_rows": 262,
+    "status_counts": {
+      "null": 7,
+      "Prohibited": 58,
+      "High": 86,
+      "Medium": 86,
+      "Low": 25
+    },
+    "routing_counts": {
+      "approved_precheck": 204,
+      "unsupported": 58
+    },
+    "review_counts": {
+      "standard_review": 32,
+      "rejected_by_residency": 58,
+      "enhanced_review": 86,
+      "standard_or_enhanced_review": 86
     },
     "notes": [
-      "Prohibited blocks pre-screening. All other statuses allow registration.",
-      "Generated from Gurupay column in business geos until official personal matrix is provided."
+      "For personal onboarding there are no industry checks. Only residency is checked.",
+      "Clear Junction is the EUR provider for personal clients.",
+      "Only Prohibited blocks pre-screening. Low, Medium and High are risk levels for review, not automatic rejection.",
+      "Null means no explicit status in the source CSV, not guaranteed approval.",
+      "Final onboarding still depends on KYC, sanctions screening, document verification, adverse media and compliance review."
+    ],
+    "source_footnotes": [
+      "*Fortress Portage - Restricted/High risk - The Board of Directors holds the right to grant use-case exceptions to the restricted jurisdiction list as deemed necessary"
     ]
   },
+  "provider": {
+    "name": "Clear Junction",
+    "currency": "EUR",
+    "client_type": "personal"
+  },
   "status_legend": {
-    "Prohibited": "Personal EUR provider does not support this country of residence.",
-    "null": "No explicit status — eligible for pre-screening."
+    "Low": "Allowed to continue pre-screen, standard review expected.",
+    "Medium": "Allowed to continue pre-screen, may require additional review.",
+    "High": "Allowed to continue pre-screen, enhanced review expected.",
+    "Prohibited": "Not supported for personal onboarding based on residency.",
+    "null": "No explicit restriction in the source file. Treat as standard review, not guaranteed approval."
   },
   "routing_logic": {
-    "approved_precheck": "status != Prohibited",
-    "unsupported": "status == Prohibited"
-  },
-  "summary": {
-    "total_countries": 261,
-    "routing_counts": {
-      "personal_approved_precheck": 161,
-      "personal_unsupported": 100
+    "input": "residence_country",
+    "provider_field": "clear_junction",
+    "rules": [
+      {
+        "condition": "clear_junction == \"Prohibited\"",
+        "residency_precheck_status": "unsupported",
+        "available_services": [],
+        "action": "show_contact_form"
+      },
+      {
+        "condition": "clear_junction != \"Prohibited\"",
+        "residency_precheck_status": "approved_precheck",
+        "available_services": [
+          "EUR"
+        ],
+        "action": "proceed_to_registration"
+      }
+    ],
+    "recommended_user_messages": {
+      "approved_precheck": "Your country of residence is eligible to continue. You can proceed with registration.",
+      "unsupported": "Sorry, onboarding is not currently available for residents of this country. Please leave your contact details and we will let you know if this changes.",
+      "manual_review": "Your country of residence requires additional review. Please leave your contact details, and our team will reach out to clarify the details."
     }
   },
   "countries": [
     {
-      "id": "abkhazia",
       "country": "Abkhazia",
-      "status": null,
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": null,
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "afghanistan",
       "country": "Afghanistan",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "albania",
       "country": "Albania",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "algeria",
       "country": "Algeria",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "american_samoa",
       "country": "American Samoa",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "andorra",
       "country": "Andorra",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "angola",
       "country": "Angola",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "anguilla",
       "country": "Anguilla",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "antarctica",
       "country": "Antarctica",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "antigua_and_barbuda",
       "country": "Antigua and Barbuda",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "argentina",
       "country": "Argentina",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "armenia",
       "country": "Armenia",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "aruba",
       "country": "Aruba",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "australia",
       "country": "Australia",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Low",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "austria",
       "country": "Austria",
-      "status": "Low",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Low",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "azerbaijan",
       "country": "Azerbaijan",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "bahamas",
       "country": "Bahamas",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "bahrain",
       "country": "Bahrain",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "bangladesh",
       "country": "Bangladesh",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "barbados",
       "country": "Barbados",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "belarus",
       "country": "Belarus",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "belgium",
       "country": "Belgium",
-      "status": "Low",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Low",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "belize",
       "country": "Belize",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "benin",
       "country": "Benin",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "bermuda",
       "country": "Bermuda",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "bhutan",
       "country": "Bhutan",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "bolivia_plurinational_state_of",
       "country": "Bolivia, Plurinational State of",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "botswana",
       "country": "Botswana",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "bouvet_island",
       "country": "Bouvet Island",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "bonaire_sint_eustatius_and_saba",
       "country": "Bonaire, Sint Eustatius and Saba",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "bosnia_and_herzegovina",
       "country": "Bosnia and Herzegovina",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "brazil",
       "country": "Brazil",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "british_indian_ocean_territory",
       "country": "British Indian Ocean Territory",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "brunei_darussalam",
       "country": "Brunei Darussalam",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "bulgaria",
       "country": "Bulgaria",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "burkina_faso",
       "country": "Burkina Faso",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "burundi",
       "country": "Burundi",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "cabo_verde",
       "country": "Cabo Verde",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "cambodia",
       "country": "Cambodia",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "cameroon",
       "country": "Cameroon",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "canada",
       "country": "Canada",
-      "status": "Low",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Low",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "cayman_islands",
       "country": "Cayman Islands",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "central_african_republic",
       "country": "Central African Republic",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "chad",
       "country": "Chad",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "chile",
       "country": "Chile",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "china",
       "country": "China",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "christmas_island",
       "country": "Christmas Island",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "cocos_keeling_islands",
       "country": "Cocos (Keeling) Islands",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "colombia",
       "country": "Colombia",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "comoros",
       "country": "Comoros",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "congo",
       "country": "Congo",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "congo_the_democratic_republic_of_the",
       "country": "Congo, The Democratic Republic of the",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "cook_islands",
       "country": "Cook Islands",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "costa_rica",
       "country": "Costa Rica",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "croatia",
       "country": "Croatia",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "cuba",
       "country": "Cuba",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "cura_ao",
       "country": "Curaçao",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "cyprus",
       "country": "Cyprus",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "czechia",
       "country": "Czechia",
-      "status": "Low",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Low",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "c_te_d_ivoire",
       "country": "Côte d'Ivoire",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "denmark",
       "country": "Denmark",
-      "status": "Low",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Low",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "dhekelia",
       "country": "Dhekelia",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "djibouti",
       "country": "Djibouti",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "dominica",
       "country": "Dominica",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "dominican_republic",
       "country": "Dominican Republic",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "east_timor",
       "country": "East Timor",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "ecuador",
       "country": "Ecuador",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "egypt",
       "country": "Egypt",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "el_salvador",
       "country": "El Salvador",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "equatorial_guinea",
       "country": "Equatorial Guinea",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "eritrea",
       "country": "Eritrea",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "estonia",
       "country": "Estonia",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "eswatini",
       "country": "Eswatini",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "ethiopia",
       "country": "Ethiopia",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "falkland_islands_malvinas",
       "country": "Falkland Islands (Malvinas)",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "faroe_islands",
       "country": "Faroe Islands",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "fiji",
       "country": "Fiji",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "finland",
       "country": "Finland",
-      "status": "Low",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Low",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "france",
       "country": "France",
-      "status": "Low",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Low",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "french_guiana",
       "country": "French Guiana",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "french_polynesia",
       "country": "French Polynesia",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "french_southern_territories",
       "country": "French Southern Territories",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "gabon",
       "country": "Gabon",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "gambia",
       "country": "Gambia",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "georgia",
       "country": "Georgia",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "germany",
       "country": "Germany",
-      "status": "Low",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Low",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "ghana",
       "country": "Ghana",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "gibraltar",
       "country": "Gibraltar",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "greece",
       "country": "Greece",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "greenland",
       "country": "Greenland",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "grenada",
       "country": "Grenada",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "guadeloupe",
       "country": "Guadeloupe",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "guam",
       "country": "Guam",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "guatemala",
       "country": "Guatemala",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "guernsey",
       "country": "Guernsey",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "guinea",
       "country": "Guinea",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "guinea_bissau",
       "country": "Guinea-Bissau",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "guyana",
       "country": "Guyana",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "haiti",
       "country": "Haiti",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "heard_island_and_mcdonald_islands",
       "country": "Heard Island and McDonald Islands",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "holy_see_vatican_city_state",
       "country": "Holy See (Vatican City State)",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "honduras",
       "country": "Honduras",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "hong_kong",
       "country": "Hong Kong",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "hungary",
       "country": "Hungary",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "iceland",
       "country": "Iceland",
-      "status": "Low",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Low",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "india",
       "country": "India",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "indonesia",
       "country": "Indonesia",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "iran_islamic_republic_of",
       "country": "Iran, Islamic Republic of",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "iraq",
       "country": "Iraq",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "ireland",
       "country": "Ireland",
-      "status": "Low",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Low",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "isle_of_man",
       "country": "Isle of Man",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "israel",
       "country": "Israel",
-      "status": "Low",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Low",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "italy",
       "country": "Italy",
-      "status": "Low",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Low",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "jamaica",
       "country": "Jamaica",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "japan",
       "country": "Japan",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Low",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "jersey",
       "country": "Jersey",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "jordan",
       "country": "Jordan",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "kazakhstan",
       "country": "Kazakhstan",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "kenya",
       "country": "Kenya",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "kiribati",
       "country": "Kiribati",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "korea_democratic_people_s_republic_of",
       "country": "Korea, Democratic People's Republic of",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "korea_republic_of",
       "country": "Korea, Republic of",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "kosovo",
       "country": "Kosovo",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "kuwait",
       "country": "Kuwait",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "kyrgyzstan",
       "country": "Kyrgyzstan",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "lao_people_s_democratic_republic",
       "country": "Lao People's Democratic Republic",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "latvia",
       "country": "Latvia",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "lebanon",
       "country": "Lebanon",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "lesotho",
       "country": "Lesotho",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "liberia",
       "country": "Liberia",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "libya",
       "country": "Libya",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "liechtenstein",
       "country": "Liechtenstein",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "lithuania",
       "country": "Lithuania",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "luxembourg",
       "country": "Luxembourg",
-      "status": "Low",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Low",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "macao",
       "country": "Macao",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "madagascar",
       "country": "Madagascar",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "malawi",
       "country": "Malawi",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "malaysia",
       "country": "Malaysia",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "maldives",
       "country": "Maldives",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "mali",
       "country": "Mali",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "malta",
       "country": "Malta",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "marshall_islands",
       "country": "Marshall Islands",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "martinique",
       "country": "Martinique",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "mauritania",
       "country": "Mauritania",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "mauritius",
       "country": "Mauritius",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "mayotte",
       "country": "Mayotte",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "mexico",
       "country": "Mexico",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "micronesia_federated_states_of",
       "country": "Micronesia, Federated States of",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "moldova_republic_of",
       "country": "Moldova, Republic of",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "monaco",
       "country": "Monaco",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "mongolia",
       "country": "Mongolia",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "montenegro",
       "country": "Montenegro",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "montserrat",
       "country": "Montserrat",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "morocco",
       "country": "Morocco",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "mozambique",
       "country": "Mozambique",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "myanmar",
       "country": "Myanmar",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "nagorno_karabakh",
       "country": "Nagorno-Karabakh",
-      "status": null,
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": null,
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "namibia",
       "country": "Namibia",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "nauru",
       "country": "Nauru",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "nepal",
       "country": "Nepal",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "netherlands",
       "country": "Netherlands",
-      "status": "Low",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Low",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "new_caledonia",
       "country": "New Caledonia",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "new_zealand",
       "country": "New Zealand",
-      "status": "Low",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Low",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "nicaragua",
       "country": "Nicaragua",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "niger",
       "country": "Niger",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "nigeria",
       "country": "Nigeria",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "niue",
       "country": "Niue",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "norfolk_island",
       "country": "Norfolk Island",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "northen_cyprus",
       "country": "Northen Cyprus",
-      "status": null,
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": null,
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "north_macedonia",
       "country": "North Macedonia",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "northern_mariana_islands",
       "country": "Northern Mariana Islands",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "norway",
       "country": "Norway",
-      "status": "Low",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Low",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "oman",
       "country": "Oman",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "pakistan",
       "country": "Pakistan",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "palau",
       "country": "Palau",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "palestine_state_of",
       "country": "Palestine, State of",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "panama",
       "country": "Panama",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "papua_new_guinea",
       "country": "Papua New Guinea",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "paracel_islands",
       "country": "Paracel Islands",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "paraguay",
       "country": "Paraguay",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "peru",
       "country": "Peru",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "philippines",
       "country": "Philippines",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "pitcairn",
       "country": "Pitcairn",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "poland",
       "country": "Poland",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "portugal",
       "country": "Portugal",
-      "status": "Low",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Low",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "puerto_rico",
       "country": "Puerto Rico",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "qatar",
       "country": "Qatar",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "romania",
       "country": "Romania",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "russia",
       "country": "Russia",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "rwanda",
       "country": "Rwanda",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "r_union",
       "country": "Réunion",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "sahrawi_arab_democratic_republic",
       "country": "Sahrawi Arab Democratic Republic",
-      "status": null,
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": null,
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "saint_barth_lemy",
       "country": "Saint Barthélemy",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "saint_helena_ascension_and_tristan_da_cunha",
       "country": "Saint Helena, Ascension and Tristan da Cunha",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "saint_kitts_and_nevis",
       "country": "Saint Kitts and Nevis",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "saint_lucia",
       "country": "Saint Lucia",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "saint_martin_french_part",
       "country": "Saint Martin (French part)",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "saint_pierre_and_miquelon",
       "country": "Saint Pierre and Miquelon",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "saint_vincent_and_the_grenadines",
       "country": "Saint Vincent and the Grenadines",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "samoa",
       "country": "Samoa",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "san_marino",
       "country": "San Marino",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "sao_tome_and_principe",
       "country": "Sao Tome and Principe",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "saudi_arabia",
       "country": "Saudi Arabia",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "senegal",
       "country": "Senegal",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "serbia",
       "country": "Serbia",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "seychelles",
       "country": "Seychelles",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "sierra_leone",
       "country": "Sierra Leone",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "singapore",
       "country": "Singapore",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Low",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "sint_maarten_dutch_part",
       "country": "Sint Maarten (Dutch part)",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "slovakia",
       "country": "Slovakia",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "slovenia",
       "country": "Slovenia",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "solomon_islands",
       "country": "Solomon Islands",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "somalia",
       "country": "Somalia",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "somaliland",
       "country": "Somaliland",
-      "status": null,
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": null,
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "south_africa",
       "country": "South Africa",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "south_georgia_and_the_south_sandwich_islands",
       "country": "South Georgia and the South Sandwich Islands",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "south_ossetia",
       "country": "South Ossetia",
-      "status": null,
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": null,
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "south_sudan",
       "country": "South Sudan",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "spain",
       "country": "Spain",
-      "status": "Low",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Low",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "spratly_islands",
       "country": "Spratly Islands",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "sri_lanka",
       "country": "Sri Lanka",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "sudan",
       "country": "Sudan",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "suriname",
       "country": "Suriname",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "svalbard_and_jan_mayen",
       "country": "Svalbard and Jan Mayen",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "sweden",
       "country": "Sweden",
-      "status": "Low",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Low",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "switzerland",
       "country": "Switzerland",
-      "status": "Low",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Low",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "syrian_arab_republic",
       "country": "Syrian Arab Republic",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "taiwan_province_of_china",
       "country": "Taiwan, Province of China",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "tajikistan",
       "country": "Tajikistan",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "tanzania_united_republic_of",
       "country": "Tanzania, United Republic of",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "thailand",
       "country": "Thailand",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "timor_leste",
       "country": "Timor-Leste",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "togo",
       "country": "Togo",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "tokelau",
       "country": "Tokelau",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "tonga",
       "country": "Tonga",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "trinidad_and_tobago",
       "country": "Trinidad and Tobago",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "tunisia",
       "country": "Tunisia",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "turkey",
       "country": "Turkey",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "turkmenistan",
       "country": "Turkmenistan",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "turks_and_caicos_islands",
       "country": "Turks and Caicos Islands",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "tuvalu",
       "country": "Tuvalu",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "uganda",
       "country": "Uganda",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "ukraine",
       "country": "Ukraine",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "united_arab_emirates",
       "country": "United Arab Emirates",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "united_kingdom",
       "country": "United Kingdom",
-      "status": "Low",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Low",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "united_states",
       "country": "United States",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Low",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "united_states_minor_outlying_islands",
       "country": "United States Minor Outlying Islands",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "uruguay",
       "country": "Uruguay",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "uzbekistan",
       "country": "Uzbekistan",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "vanuatu",
       "country": "Vanuatu",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "venezuela_bolivarian_republic_of",
       "country": "Venezuela, Bolivarian Republic of",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "viet_nam",
       "country": "Viet Nam",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "virgin_islands_british",
       "country": "Virgin Islands, British",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "virgin_islands_u_s",
       "country": "Virgin Islands, U.S.",
-      "status": "High",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "wake_island",
       "country": "Wake Island",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "High",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "wallis_and_futuna",
       "country": "Wallis and Futuna",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "western_sahara",
       "country": "Western Sahara",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "yemen",
       "country": "Yemen",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "zambia",
       "country": "Zambia",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
     },
     {
-      "id": "zimbabwe",
       "country": "Zimbabwe",
-      "status": "Prohibited",
-      "computed": {
-        "eligible": false,
-        "routing_status": "personal_unsupported"
-      }
+      "clear_junction": "Prohibited",
+      "residency_precheck_status": "unsupported",
+      "available_services": [],
+      "review_level": "rejected_by_residency",
+      "action": "show_contact_form"
     },
     {
-      "id": "land_islands",
       "country": "Åland Islands",
-      "status": "Medium",
-      "computed": {
-        "eligible": true,
-        "routing_status": "personal_approved_precheck"
-      }
+      "clear_junction": "Medium",
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_or_enhanced_review",
+      "action": "proceed_to_registration"
+    },
+    {
+      "country": "**Freemarket - company with any Subsidiaries, UBOs, Directors or Operations resident in or websites targeting on the jurisdictions PROHIBITED**",
+      "clear_junction": null,
+      "residency_precheck_status": "approved_precheck",
+      "available_services": [
+        "EUR"
+      ],
+      "review_level": "standard_review",
+      "action": "proceed_to_registration"
     }
   ]
 }
